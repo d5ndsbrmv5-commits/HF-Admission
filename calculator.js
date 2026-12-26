@@ -16,11 +16,13 @@
     sbp:{label:"収縮期血圧",min:1,max:350}, ef:{label:"LVEF",min:0,max:100},
     antiht:{label:"降圧薬剤数",min:0,max:20,integer:true},
     ee:{label:"平均E/e′",min:0.01,max:100},
-    pasp:{label:"推定PASP",min:0,max:250}, trv:{label:"TR Vmax",min:0,max:10},
+    trpg:{label:"TRPG",min:0.01,max:250},
+    ivcMax:{label:"IVC最大径（呼気時）",min:0.1,max:100}, ivcMin:{label:"IVC最小径",min:0,max:100},
+    lvdd:{label:"LVDd",min:1,max:200}, lvds:{label:"LVDs",min:1,max:200}, lad:{label:"LAD",min:1,max:150},
+    ivsd:{label:"IVSd",min:0.1,max:100}, pwd:{label:"PWd",min:0.1,max:100},
     es:{label:"中隔側e′",min:0,max:40}, el:{label:"側壁側e′",min:0,max:40},
     gls:{label:"GLS",min:-100,max:100,signed:true},
-    lavi:{label:"LAVI",min:0,max:500}, lvmi:{label:"LVMI",min:0,max:600},
-    rwt:{label:"RWT",min:0,max:3}, lvwt:{label:"左室壁厚",min:0,max:100},
+    lavi:{label:"LAVI",min:0.01,max:500},
     bnp:{label:"BNP",min:0,max:1000000}, ntp:{label:"NT-proBNP",min:0,max:10000000}
   };
   function parseNumber(raw,spec){
@@ -60,8 +62,7 @@
       if(ready(age))return criterion(Number(x<(age<75?young:old)),2);
       return [x<old?2:0,x<young?2:0];
     };
-    const pp=[flag(pasp,x=>x>35),flag(trv,x=>x>2.8)].filter(x=>x!==null);
-    const pulm=pp.length?Number(pp.includes(1)):null;
+    const pulm=any(flag(pasp,x=>x>35),flag(trv,x=>x>2.8));
     const f=rangeMax(eScore(es,7,5),eScore(el,10,7),
       criterion(flag(ee,x=>x>=15),2),criterion(pulm,2),
       criterion(flag(ee,x=>x>=9&&x<15),1),
@@ -102,12 +103,37 @@
     const total=Object.values(parts).reduce((a,b)=>a+b,0);
     return {total,parts,mortality:total<=50?[maggicMortality1[total],maggicMortality3[total]]:null};
   }
+  // ASE/EACVI 2015 linear LV mass and ASE 2025 IVC-derived RAP.
+  // No RAP value is assumed when mode or measurements are absent.
+  function deriveEcho(v,bsa,mode){
+    const {lvdd,lvds,lad,ivsd,pwd,trpg,ivcMax,ivcMin}=v;
+    const ivcOK=ready(ivcMax)&&ready(ivcMin)&&ivcMin<=ivcMax;
+    const collapse=ivcOK?100*(ivcMax-ivcMin)/ivcMax:null;
+    const validMode=mode==="sniff"||mode==="quiet";
+    const threshold=mode==="quiet"?20:50;
+    const collapsing=ready(collapse)&&collapse>=threshold-1e-9;
+    const rap=ivcOK&&validMode?(ivcMax<=21?(collapsing?3:8):(collapsing?8:15)):null;
+    const trv=ready(trpg)?Math.sqrt(trpg/4):null;
+    const pasp=ready(trpg)&&ready(rap)?trpg+rap:null;
+    const rwt=ready(lvdd)&&ready(pwd)?2*pwd/lvdd:null;
+    const lvm=[lvdd,ivsd,pwd].every(ready)?
+      .8*1.04*(((lvdd+ivsd+pwd)/10)**3-(lvdd/10)**3)+.6:null;
+    const lvmi=ready(lvm)&&ready(bsa)&&bsa>0?lvm/bsa:null;
+    // A measured wall ≥12 mm can establish the positive criterion alone.
+    // A single measured wall <12 mm does not prove both walls are <12 mm.
+    const knownWalls=[ivsd,pwd].filter(ready);
+    const maxWall=knownWalls.length?Math.max(...knownWalls):null;
+    const lvwt=knownWalls.length===2||(ready(maxWall)&&maxWall>=12)?maxWall:null;
+    return {mode,collapse,rap,trv,pasp,rwt,lvm,lvmi,lvwt,lvdd,lvds,lad,
+      ivcDiscordant:ready(rap)&&rap===8,ivcInvalid:ready(ivcMax)&&ready(ivcMin)&&ivcMin>ivcMax,
+      sizeInvalid:ready(lvdd)&&ready(lvds)&&lvds>lvdd};
+  }
   function calculate(raw){
     const values={},errors={};
     for(const [key,spec] of Object.entries(NUMBERS)){
       const p=parseNumber(raw[key],spec);values[key]=p.value;errors[key]=p.error;
     }
-    const {age,height,weight,cr,alb,bil,sbp,ef,antiht,ee,pasp}=values;
+    const {age,height,weight,cr,alb,bil,sbp,ef,antiht,ee}=values;
     const sex=raw.sex==="m"||raw.sex==="f"?raw.sex:null;
     const rhythm=raw.rhythm==="sr"||raw.rhythm==="af"?raw.rhythm:null;
     const nyha=["1","2","3","4"].includes(String(raw.nyha))?Number(raw.nyha):null;
@@ -120,6 +146,11 @@
     results.bmi=simple(body,()=>weight/(height/100)**2);
     results.bsa=simple(body,()=>Math.sqrt(height*weight/3600));
     const bmi=results.bmi.value;
+    const echo=deriveEcho(values,results.bsa.value,raw.ivcMode);
+    if(echo.ivcInvalid)errors.ivcMin="最小径は最大径以下で入力";
+    if(echo.sizeInvalid)errors.lvds="LVDsがLVDdより大きい：計測値を確認";
+    const {pasp,trv,lvmi,rwt,lvwt}=echo;
+    Object.assign(values,{pasp,trv,lvmi,rwt,lvwt});
     const renalMissing=[pair("age",age),pair("cr",cr),pair("weight",weight),["性別",sex]];
     results.ccr=renal==="dialysis"?out(null,"透析中のため非表示"):renal==="aki"?out(null,"Cr非定常のため非表示"):
       simple(renalMissing,()=>(140-age)*weight/(72*cr)*(sex==="f"?.85:1),renal==="unknown"?"Cr安定性未確認（参考値）":"");
@@ -175,9 +206,9 @@
       const detail=m.mortality?"1年 "+m.mortality[0].toFixed(1)+"% / 3年 "+m.mortality[1].toFixed(1)+"% 死亡率（原著）":"死亡率：原著表の範囲外（51点以上）";
       results.maggic=out(m.total,"",detail,{breakdown:m.parts});
     }
-    return {values,errors,results,renal};
+    return {values,errors,results,renal,echo};
   }
-  const api={calculate,gradeALBI,gradeGNRI,parseNumber,hfaRange,maggicPoints,NUMBERS,HISTORY};
+  const api={calculate,gradeALBI,gradeGNRI,parseNumber,hfaRange,maggicPoints,deriveEcho,NUMBERS,HISTORY};
   if(typeof module==="object"&&module.exports)module.exports=api;
   else root.ClinicalCalculator=api;
 })(typeof globalThis!=="undefined"?globalThis:this);

@@ -1,7 +1,7 @@
 {
   "id":"./",
-  "name":"Cardiology Calculator",
-  "short_name":"Cardiology",
+  "name":"HF-Admission",
+  "short_name":"HF-Admission",
   "description":"循環器診療のための入院時スコアリング計算機",
   "lang":"ja",
   "start_url":"./",

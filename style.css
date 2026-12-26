@@ -105,3 +105,15 @@ fieldset{min-width:0;border:0;padding:0;margin:0}
 .result-points ul{list-style:none;padding:0;margin:4px 0 0}
 .result-points li{display:flex;justify-content:space-between;gap:4px;border-top:1px solid #dde7ec;padding:3px 0}
 .result-points li span:last-child{font-weight:700;white-space:nowrap}
+
+/* v1.2: institution-specific echo measurements */
+.ivc-method{margin-top:12px}
+.ivc-method select{width:100%;min-height:48px;border:1px solid #ccd9e2;background:#f8fafc;border-radius:10px;padding:8px;font-size:16px;color:var(--ink)}
+.echo-derived{margin-top:16px;border:1px solid #d1e2e5;border-radius:12px;padding:12px;background:#f1f7f7}
+.echo-derived h3{font-size:.88rem;margin:0 0 9px;color:#32636b}
+.echo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.echo-grid>div{min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 5px;padding:9px;background:#fff;border:1px solid #e0e9eb;border-radius:8px}
+.echo-grid span{width:100%;font-size:.74rem;color:#536b76;font-weight:650}
+.echo-grid strong{color:var(--primary);font-size:1.22rem;font-variant-numeric:tabular-nums}
+.echo-grid small{font-size:.68rem;color:var(--muted)}
+@media(min-width:580px){.echo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}

@@ -1,7 +1,7 @@
 "use strict";
 // Versioned local app shell. Only these static source assets are cached.
 const PREFIX="cardiology-calculator:"+self.registration.scope+":";
-const CACHE=PREFIX+"v1.1.0";
+const CACHE=PREFIX+"v1.2.0";
 const names=["./","./index.html","./style.css","./calculator.js","./app.js","./manifest.webmanifest","./icon-192.png","./icon-512.png"];
 const urls=names.map(name=>new URL(name,self.registration.scope).href);
 self.addEventListener("install",event=>{

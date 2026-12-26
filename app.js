@@ -45,12 +45,51 @@
       raw[key]=form.querySelector('input[name="'+key+'"]:checked')?.value??null;
     }
     raw.nyha=$("nyha").value;
+    raw.ivcMode=$("ivcMode").value;
     return raw;
   }
   function format(value,digits){
     const formatted=value.toFixed(digits);
     // Avoid displaying a negative zero.
     return Number(formatted)===0?(0).toFixed(digits):formatted;
+  }
+  const echoMeta=[
+    {key:"lvmi",label:"LVMI",unit:"g/m²",digits:1},
+    {key:"rwt",label:"RWT",unit:"",digits:2},
+    {key:"trv",label:"TRV（TRPG換算）",unit:"m/s",digits:2},
+    {key:"collapse",label:"IVC虚脱率",unit:"%",digits:1},
+    {key:"rap",label:"推定RAP",unit:"mmHg",digits:0},
+    {key:"pasp",label:"推定PASP",unit:"mmHg",digits:1}
+  ];
+  function updateEcho(state){
+    const e=state.echo,lines=[],notes=[];
+    const mode=e.mode==="sniff"?"Sniff":e.mode==="quiet"?"安静呼吸":"";
+    for(const item of echoMeta){
+      const val=e[item.key];
+      $("echo-"+item.key).textContent=val===null?"—":format(val,item.digits);
+      if(val!==null){
+        const suffix=item.key==="rap"?(e.ivcDiscordant?"（"+mode+"・補助所見要確認）":"（"+mode+"）"):"";
+        lines.push(item.label+"："+format(val,item.digits)+(item.unit?" "+item.unit:"")+suffix);
+      }
+    }
+    if(e.ivcInvalid)notes.push("IVC最小径が最大径を超えています。");
+    if(state.values.ivcMax!==null&&state.values.ivcMin!==null&&!mode)
+      notes.push(e.mode==="ventilation"?"陽圧換気・評価不能：RAP/PASPは算出しません。":"RAP/PASP算出には呼吸条件を選択してください。");
+    if(e.ivcDiscordant)notes.push("RAP 8 mmHgは簡易推定です。肝静脈血流などで補正を検討してください。");
+    if(e.rap!==null&&state.values.ivcMax>25&&e.collapse<20)
+      notes.push("IVC著明拡大・虚脱不良：補助所見によってはRAP 20 mmHgを検討する場合があります。");
+    if(e.pasp!==null)notes.push("PASPはRVOT・肺動脈弁狭窄等がない場合の推定値です。高度TR・不良波形では注意。");
+    if(e.lvmi!==null)notes.push("LVMIは線形法。著しい左室形態異常・非対称性肥大では精度が低下します。");
+    $("echo-note").textContent=notes.join(" ")||(lines.length?"入力値をもとに自動算出。":"測定値を入力すると自動算出されます。");
+    const measurements=[
+      ["LVEF","ef","%"],["LAD","lad","mm"],["LVDd","lvdd","mm"],["LVDs","lvds","mm"],
+      ["IVSd","ivsd","mm"],["PWd","pwd","mm"],["平均E/e′","ee",""],["中隔側e′","es","cm/s"],
+      ["側壁側e′","el","cm/s"],["GLS","gls","%"],["LAVI","lavi","mL/m²"],
+      ["TRPG","trpg","mmHg"],["IVC最大径","ivcMax","mm"],["IVC最小径","ivcMin","mm"]
+    ].filter(([,k])=>state.values[k]!==null&&!state.errors[k]&&!(e.ivcInvalid&&k==="ivcMax"))
+      .map(([label,k,unit])=>label+"："+state.values[k]+(unit?" "+unit:""));
+    if(mode&&e.collapse!==null)measurements.push("IVC呼吸条件："+mode);
+    return [...measurements,...lines];
   }
   function update(){
     const state=engine.calculate(read());
@@ -60,6 +99,7 @@
     }
     const chart=[];
     const notices=[];
+    const echoLines=updateEcho(state);
     for(const item of meta){
       const result=state.results[item.key],card=cards[item.key];
       const valid=result.value!==null;
@@ -96,7 +136,10 @@
       notices.push("GNRI：BMI22法・実測体重で計算。浮腫や体液貯留による影響に留意してください。");
     $("result-notices").replaceChildren(...notices.map(v=>node("p","",v)));
     $("result-count").textContent=chart.length+" / "+meta.length+" 項目";
-    $("chart-text").textContent=chart.length?"【Clinical scoring】\n"+chart.join("\n"):"算出済みの項目はありません。";
+    const sections=[];
+    if(chart.length)sections.push("【Clinical scoring】\n"+chart.join("\n"));
+    if(echoLines.length)sections.push("【心エコー所見・自動算出（参考）】\n"+echoLines.join("\n"));
+    $("chart-text").textContent=sections.length?sections.join("\n\n"):"算出済みの項目はありません。";
   }
   function clearData(){
     if(document.activeElement instanceof HTMLElement)document.activeElement.blur();

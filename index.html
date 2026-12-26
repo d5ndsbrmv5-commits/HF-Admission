@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f4f7fa">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="HF-Admission">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="format-detection" content="telephone=no">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; worker-src 'self'; manifest-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<title>Cardiology Calculator</title>
+<title>HF-Admission</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <link rel="icon" type="image/png" href="./icon-192.png">
@@ -19,9 +20,9 @@
 <body>
 <header class="top">
   <div class="brand-wrap"><img class="brand-icon" src="./icon-192.png" alt="" width="44" height="44">
-    <div><h1>Cardiology Calculator</h1><p>入院時スコアリング</p></div>
+    <div><h1>HF-Admission</h1><p>入院時スコアリング</p></div>
   </div>
-  <span class="version">v1.1</span>
+  <span class="version">v1.2</span>
 </header>
 <main>
   <div class="privacy-panel">
@@ -138,8 +139,52 @@
        <label><input type="radio" name="rhythm" value="sr" autocomplete="off"><span>洞調律</span></label>
        <label><input type="radio" name="rhythm" value="af" autocomplete="off"><span>AF</span></label>
       </div></fieldset>
-      <h3 class="input-subtitle">基本・機能指標</h3><div class="field-grid"><div class="field"><label for="ef">LVEF</label><div class="input-wrap"><input id="ef" type="text" inputmode="decimal" autocomplete="off" placeholder="例 60" maxlength="12" aria-describedby="ef-error"><span>%</span></div><small class="field-error" id="ef-error"></small></div><div class="field"><label for="ee">平均 E/e′</label><div class="input-wrap"><input id="ee" type="text" inputmode="decimal" autocomplete="off" placeholder="例 12" maxlength="12" aria-describedby="ee-error"><span></span></div><small class="field-error" id="ee-error"></small></div><div class="field"><label for="pasp">推定PASP</label><div class="input-wrap"><input id="pasp" type="text" inputmode="decimal" autocomplete="off" placeholder="例 40" maxlength="12" aria-describedby="pasp-error"><span>mmHg</span></div><small class="field-error" id="pasp-error"></small></div><div class="field"><label for="trv">TR Vmax</label><div class="input-wrap"><input id="trv" type="text" inputmode="decimal" autocomplete="off" placeholder="例 2.9" maxlength="12" aria-describedby="trv-error"><span>m/s</span></div><small class="field-error" id="trv-error"></small></div><div class="field"><label for="es">中隔側 e′</label><div class="input-wrap"><input id="es" type="text" inputmode="decimal" autocomplete="off" placeholder="例 6" maxlength="12" aria-describedby="es-error"><span>cm/s</span></div><small class="field-error" id="es-error"></small></div><div class="field"><label for="el">側壁側 e′</label><div class="input-wrap"><input id="el" type="text" inputmode="decimal" autocomplete="off" placeholder="例 8" maxlength="12" aria-describedby="el-error"><span>cm/s</span></div><small class="field-error" id="el-error"></small></div><div class="field"><label for="gls">GLS（絶対値でも可）</label><div class="input-wrap"><input id="gls" type="text" inputmode="decimal" autocomplete="off" placeholder="例 16" maxlength="12" aria-describedby="gls-error"><span>%</span></div><small class="field-error" id="gls-error"></small></div></div>
-      <h3 class="input-subtitle">形態指標</h3><div class="field-grid"><div class="field"><label for="lavi">LAVI</label><div class="input-wrap"><input id="lavi" type="text" inputmode="decimal" autocomplete="off" placeholder="例 35" maxlength="12" aria-describedby="lavi-error"><span>mL/m²</span></div><small class="field-error" id="lavi-error"></small></div><div class="field"><label for="lvmi">LVMI</label><div class="input-wrap"><input id="lvmi" type="text" inputmode="decimal" autocomplete="off" placeholder="例 115" maxlength="12" aria-describedby="lvmi-error"><span>g/m²</span></div><small class="field-error" id="lvmi-error"></small></div><div class="field"><label for="rwt">RWT</label><div class="input-wrap"><input id="rwt" type="text" inputmode="decimal" autocomplete="off" placeholder="例 0.42" maxlength="12" aria-describedby="rwt-error"><span></span></div><small class="field-error" id="rwt-error"></small></div><div class="field"><label for="lvwt">左室拡張末期壁厚</label><div class="input-wrap"><input id="lvwt" type="text" inputmode="decimal" autocomplete="off" placeholder="例 10" maxlength="12" aria-describedby="lvwt-error"><span>mm</span></div><small class="field-error" id="lvwt-error"></small></div></div>
+      <h3 class="input-subtitle">左室・左房の基本計測</h3>
+      <div class="field-grid">
+        <div class="field"><label for="ef">LVEF</label><div class="input-wrap"><input id="ef" type="text" inputmode="decimal" autocomplete="off" placeholder="例 60" maxlength="12" aria-describedby="ef-error"><span>%</span></div><small class="field-error" id="ef-error"></small></div>
+        <div class="field"><label for="lad">LAD</label><div class="input-wrap"><input id="lad" type="text" inputmode="decimal" autocomplete="off" placeholder="例 40" maxlength="12" aria-describedby="lad-error"><span>mm</span></div><small class="field-error" id="lad-error"></small></div>
+        <div class="field"><label for="lvdd">LVDd</label><div class="input-wrap"><input id="lvdd" type="text" inputmode="decimal" autocomplete="off" placeholder="例 50" maxlength="12" aria-describedby="lvdd-error"><span>mm</span></div><small class="field-error" id="lvdd-error"></small></div>
+        <div class="field"><label for="lvds">LVDs</label><div class="input-wrap"><input id="lvds" type="text" inputmode="decimal" autocomplete="off" placeholder="例 32" maxlength="12" aria-describedby="lvds-error"><span>mm</span></div><small class="field-error" id="lvds-error"></small></div>
+        <div class="field"><label for="ivsd">IVSd</label><div class="input-wrap"><input id="ivsd" type="text" inputmode="decimal" autocomplete="off" placeholder="例 11" maxlength="12" aria-describedby="ivsd-error"><span>mm</span></div><small class="field-error" id="ivsd-error"></small></div>
+        <div class="field"><label for="pwd">PWd</label><div class="input-wrap"><input id="pwd" type="text" inputmode="decimal" autocomplete="off" placeholder="例 10" maxlength="12" aria-describedby="pwd-error"><span>mm</span></div><small class="field-error" id="pwd-error"></small></div>
+      </div>
+      <p class="section-note section-bottom-note">LAD・LVDsは記録用。LVEFとLAVIは代用計算しません。</p>
+      <h3 class="input-subtitle">拡張能・その他（測定時のみ）</h3>
+      <div class="field-grid">
+        <div class="field"><label for="ee">平均 E/e′</label><div class="input-wrap"><input id="ee" type="text" inputmode="decimal" autocomplete="off" placeholder="例 12" maxlength="12" aria-describedby="ee-error"><span></span></div><small class="field-error" id="ee-error"></small></div>
+        <div class="field"><label for="es">中隔側 e′</label><div class="input-wrap"><input id="es" type="text" inputmode="decimal" autocomplete="off" placeholder="例 6" maxlength="12" aria-describedby="es-error"><span>cm/s</span></div><small class="field-error" id="es-error"></small></div>
+        <div class="field"><label for="el">側壁側 e′</label><div class="input-wrap"><input id="el" type="text" inputmode="decimal" autocomplete="off" placeholder="例 8" maxlength="12" aria-describedby="el-error"><span>cm/s</span></div><small class="field-error" id="el-error"></small></div>
+        <div class="field"><label for="gls">GLS（絶対値でも可）</label><div class="input-wrap"><input id="gls" type="text" inputmode="decimal" autocomplete="off" placeholder="例 16" maxlength="12" aria-describedby="gls-error"><span>%</span></div><small class="field-error" id="gls-error"></small></div>
+        <div class="field"><label for="lavi">LAVI（任意）</label><div class="input-wrap"><input id="lavi" type="text" inputmode="decimal" autocomplete="off" placeholder="例 35" maxlength="12" aria-describedby="lavi-error"><span>mL/m²</span></div><small class="field-error" id="lavi-error"></small></div>
+      </div>
+      <h3 class="input-subtitle">右心系・IVC</h3>
+      <div class="field-grid">
+        <div class="field"><label for="trpg">TRPG</label><div class="input-wrap"><input id="trpg" type="text" inputmode="decimal" autocomplete="off" placeholder="例 32" maxlength="12" aria-describedby="trpg-error"><span>mmHg</span></div><small class="field-error" id="trpg-error"></small></div>
+        <div class="field"><label for="ivcMax">IVC最大径（呼気時）</label><div class="input-wrap"><input id="ivcMax" type="text" inputmode="decimal" autocomplete="off" placeholder="例 18" maxlength="12" aria-describedby="ivcMax-error"><span>mm</span></div><small class="field-error" id="ivcMax-error"></small></div>
+        <div class="field"><label for="ivcMin">IVC最小径</label><div class="input-wrap"><input id="ivcMin" type="text" inputmode="decimal" autocomplete="off" placeholder="例 7" maxlength="12" aria-describedby="ivcMin-error"><span>mm</span></div><small class="field-error" id="ivcMin-error"></small></div>
+      </div>
+      <fieldset class="field ivc-method">
+        <legend>IVC計測時の呼吸条件</legend>
+        <select id="ivcMode" autocomplete="off">
+          <option value="">未確認</option>
+          <option value="sniff">Sniff（虚脱率50%基準）</option>
+          <option value="quiet">安静呼吸（虚脱率20%基準）</option>
+          <option value="ventilation">陽圧換気・評価不能</option>
+        </select>
+      </fieldset>
+      <p class="section-note section-bottom-note">自発呼吸時の簡易推定。PASPは右室流出路・肺動脈弁狭窄などがない場合。TRPG未測定は空欄にしてください。</p>
+      <div class="echo-derived" aria-label="心エコー自動算出">
+        <h3>心エコー自動算出</h3>
+        <div class="echo-grid">
+          <div><span>LVMI</span><strong id="echo-lvmi">—</strong><small>g/m²</small></div>
+          <div><span>RWT</span><strong id="echo-rwt">—</strong><small></small></div>
+          <div><span>TRV</span><strong id="echo-trv">—</strong><small>m/s</small></div>
+          <div><span>IVC虚脱率</span><strong id="echo-collapse">—</strong><small>%</small></div>
+          <div><span>推定RAP</span><strong id="echo-rap">—</strong><small>mmHg</small></div>
+          <div><span>推定PASP</span><strong id="echo-pasp">—</strong><small>mmHg</small></div>
+        </div>
+        <p id="echo-note" class="section-note section-bottom-note">測定値を入力すると自動算出されます。</p>
+      </div>
       <p class="section-note section-bottom-note">HFA-PEFFでは各領域が最大2点。未測定で点数が確定しない場合は参考範囲を表示します。</p>
     </details>
     <details class="section input-section" id="hf-input">
@@ -222,6 +267,9 @@
       <h3>HAS-BLED（0〜9点・従来式）</h3>
       <p>SBP &gt;160、維持透析・腎移植またはCr ≥200 μmol/L（約2.26 mg/dL）、慢性肝疾患またはT-Bil &gt;2×ULNかつAST/ALT/ALP &gt;3×ULN、脳梗塞・脳出血、出血歴/出血素因、Labile INR、年齢 &gt;65、抗血小板薬/NSAIDs、過量飲酒（週8 drinks以上を目安）：各1点。腎・肝、薬剤・飲酒は独立して加点。TIAのみはSに加点しない。脳出血はS・Bに加点。</p>
       <p>Pisters R, et al. Chest. 2010;138:1093–1100. doi:10.1378/chest.10-0134。出血リスク評価であり、点数のみで抗凝固療法の開始・中止は決定しません。</p>
+      <h3>心エコー自動算出</h3>
+      <p>LV mass = 0.8×1.04×[(LVDd+IVSd+PWd)³−LVDd³]+0.6（各径cm）。LVMI = LV mass/BSA、RWT = 2×PWd/LVDd。著しい左室形態異常・非対称性肥大では線形近似の精度が低下します。LADはLAVIの代用にしません。Lang RM, et al. J Am Soc Echocardiogr. 2015;28:1–39.e14. doi:10.1016/j.echo.2014.10.003</p>
+      <p>TRV = √(TRPG/4)。IVC虚脱率 = (最大径−最小径)/最大径×100。ASE 2025 Fig. 3：IVC最大径 ≤21 mmと虚脱率 ≥50%（Sniff）または ≥20%（安静呼吸）なら推定RAP 3 mmHg、径 &gt;21 mmかつ虚脱率が閾値未満なら15 mmHg、それ以外は8 mmHg（補助所見で補正が必要）。陽圧換気・呼吸条件不明はRAP、PASPを算出しません。PASP = TRPG＋推定RAP（右室流出路や肺動脈弁狭窄等のない場合）。著しいTRや不良波形では参考値の信頼性が低下します。Mukherjee M, et al. J Am Soc Echocardiogr. 2025;38:141–186. Fig. 3.</p>
       <h3>H₂FPEF（0〜9点）</h3>
       <p>BMI &gt;30：2点。降圧薬2剤以上：1点。AF（既往を含む）：3点。推定PASP &gt;35 mmHg、年齢 &gt;60、平均E/e′ &gt;9：各1点。0〜1点：低確率、2〜5点：中間、6〜9点：高確率。原因不明の息切れとLVEF ≥50%の患者で評価。</p>
       <p>Reddy YNV, et al. Circulation. 2018;138:861–870. doi:10.1161/CIRCULATIONAHA.118.034646</p>
