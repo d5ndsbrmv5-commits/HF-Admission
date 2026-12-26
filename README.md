@@ -1,2 +1,2 @@
-# cardiology-calculator
+# HF-Admission
 Clinical scoring calculator for cardiology
