@@ -21,7 +21,7 @@
   <div class="brand-wrap"><img class="brand-icon" src="./icon-192.png" alt="" width="44" height="44">
     <div><h1>Cardiology Calculator</h1><p>入院時スコアリング</p></div>
   </div>
-  <span class="version">v1.0</span>
+  <span class="version">v1.1</span>
 </header>
 <main>
   <div class="privacy-panel">
@@ -56,10 +56,11 @@
           <div class="input-wrap"><input id="weight" type="text" inputmode="decimal" autocomplete="off" placeholder="例 60.0" maxlength="10" aria-describedby="weight-error"><span>kg</span></div>
           <small class="field-error" id="weight-error"></small>
         </div>
+<div class="field"><label for="sbp">収縮期血圧</label><div class="input-wrap"><input id="sbp" type="text" inputmode="numeric" autocomplete="off" placeholder="例 125" maxlength="12" aria-describedby="sbp-error"><span>mmHg</span></div><small class="field-error" id="sbp-error"></small></div>
       </div>
     </section>
     <section class="section" aria-labelledby="lab-title">
-      <h2 id="lab-title">血液検査</h2>
+      <h2 id="lab-title">血液検査</h2><p class="section-note">BNPとNT-proBNPはいずれか一方で評価できます。</p>
       <div class="field-grid lab-grid">
         <div class="field">
           <label for="cr">Cr <span class="label-sub">クレアチニン</span></label>
@@ -76,6 +77,8 @@
           <div class="input-wrap"><input id="bil" type="text" inputmode="decimal" autocomplete="off" placeholder="例 0.8" maxlength="12" aria-describedby="bil-error"><span>mg/dL</span></div>
           <small class="field-error" id="bil-error"></small>
         </div>
+<div class="field"><label for="bnp">BNP</label><div class="input-wrap"><input id="bnp" type="text" inputmode="decimal" autocomplete="off" placeholder="例 120" maxlength="12" aria-describedby="bnp-error"><span>pg/mL</span></div><small class="field-error" id="bnp-error"></small></div>
+<div class="field"><label for="ntp">NT-proBNP</label><div class="input-wrap"><input id="ntp" type="text" inputmode="decimal" autocomplete="off" placeholder="例 600" maxlength="12" aria-describedby="ntp-error"><span>pg/mL</span></div><small class="field-error" id="ntp-error"></small></div>
       </div>
       <fieldset class="renal-field">
         <legend>腎機能推算の適用条件</legend>
@@ -85,50 +88,109 @@
           <label><input type="radio" name="renal" value="aki" autocomplete="off"><span>AKI等</span></label>
           <label><input type="radio" name="renal" value="dialysis" autocomplete="off"><span>透析中</span></label>
         </div>
-        <p class="section-note">AKI・Cr非定常状態や透析中はeGFR・Ccrの推算を表示しません。</p>
+        <p class="section-note">AKI・Cr非定常状態や透析中はCcrの推算を表示しません。</p>
       </fieldset>
     </section>
     <section class="section" aria-labelledby="history-title">
-      <div class="section-header">
-        <h2 id="history-title">既往歴・合併症</h2>
-        <button id="all-no" class="subtle-button" type="button">すべてなし</button>
-      </div>
-      <p class="section-note">AFの脳梗塞リスクスコア用。未確認は0点にしません。</p>
-      <div class="history" id="history-fields">
-        <fieldset class="history-field"><legend>心不全</legend><div class="seg tri">
-          <label><input type="radio" name="hf" value="u" checked autocomplete="off"><span>未確認</span></label>
-          <label><input type="radio" name="hf" value="n" autocomplete="off"><span>なし</span></label>
-          <label><input type="radio" name="hf" value="y" autocomplete="off"><span>あり</span></label></div></fieldset>
-        <fieldset class="history-field"><legend>高血圧</legend><div class="seg tri">
-          <label><input type="radio" name="ht" value="u" checked autocomplete="off"><span>未確認</span></label>
-          <label><input type="radio" name="ht" value="n" autocomplete="off"><span>なし</span></label>
-          <label><input type="radio" name="ht" value="y" autocomplete="off"><span>あり</span></label></div></fieldset>
-        <fieldset class="history-field"><legend>糖尿病</legend><div class="seg tri">
-          <label><input type="radio" name="dm" value="u" checked autocomplete="off"><span>未確認</span></label>
-          <label><input type="radio" name="dm" value="n" autocomplete="off"><span>なし</span></label>
-          <label><input type="radio" name="dm" value="y" autocomplete="off"><span>あり</span></label></div></fieldset>
-        <fieldset class="history-field"><legend>脳梗塞・TIAの既往</legend><div class="seg tri">
-          <label><input type="radio" name="stroke" value="u" checked autocomplete="off"><span>未確認</span></label>
-          <label><input type="radio" name="stroke" value="n" autocomplete="off"><span>なし</span></label>
-          <label><input type="radio" name="stroke" value="y" autocomplete="off"><span>あり</span></label></div></fieldset>
-        <fieldset class="history-field"><legend>全身性塞栓症の既往</legend><div class="seg tri">
-          <label><input type="radio" name="embolism" value="u" checked autocomplete="off"><span>未確認</span></label>
-          <label><input type="radio" name="embolism" value="n" autocomplete="off"><span>なし</span></label>
-          <label><input type="radio" name="embolism" value="y" autocomplete="off"><span>あり</span></label></div></fieldset>
-        <fieldset class="history-field"><legend>血管疾患の既往 <small>心筋梗塞・PAD・大動脈プラーク</small></legend><div class="seg tri">
-          <label><input type="radio" name="vascular" value="u" checked autocomplete="off"><span>未確認</span></label>
-          <label><input type="radio" name="vascular" value="n" autocomplete="off"><span>なし</span></label>
-          <label><input type="radio" name="vascular" value="y" autocomplete="off"><span>あり</span></label></div></fieldset>
+      <div class="section-header"><h2 id="history-title">既往歴・合併症</h2><button id="all-no" class="subtle-button" type="button">すべてなし</button></div>
+      <p class="section-note">確認済みの項目のみ「あり」「なし」を選択します。</p>
+      <div class="history" id="history-fields"><fieldset class="history-field"><legend>心不全<small>MAGGIC：心不全と診断されている場合</small></legend><div class="seg tri">
+     <label><input type="radio" name="hf" value="u" checked autocomplete="off"><span>未確認</span></label>
+     <label><input type="radio" name="hf" value="n" autocomplete="off"><span>なし</span></label>
+     <label><input type="radio" name="hf" value="y" autocomplete="off"><span>あり</span></label></div></fieldset><fieldset class="history-field"><legend>高血圧<small>CHADS₂・CHA₂DS₂-VASc用</small></legend><div class="seg tri">
+     <label><input type="radio" name="ht" value="u" checked autocomplete="off"><span>未確認</span></label>
+     <label><input type="radio" name="ht" value="n" autocomplete="off"><span>なし</span></label>
+     <label><input type="radio" name="ht" value="y" autocomplete="off"><span>あり</span></label></div></fieldset><fieldset class="history-field"><legend>糖尿病</legend><div class="seg tri">
+     <label><input type="radio" name="dm" value="u" checked autocomplete="off"><span>未確認</span></label>
+     <label><input type="radio" name="dm" value="n" autocomplete="off"><span>なし</span></label>
+     <label><input type="radio" name="dm" value="y" autocomplete="off"><span>あり</span></label></div></fieldset><fieldset class="history-field"><legend>脳梗塞の既往<small>TIAのみは次項で入力</small></legend><div class="seg tri">
+     <label><input type="radio" name="ischemic" value="u" checked autocomplete="off"><span>未確認</span></label>
+     <label><input type="radio" name="ischemic" value="n" autocomplete="off"><span>なし</span></label>
+     <label><input type="radio" name="ischemic" value="y" autocomplete="off"><span>あり</span></label></div></fieldset><fieldset class="history-field"><legend>TIAの既往</legend><div class="seg tri">
+     <label><input type="radio" name="tia" value="u" checked autocomplete="off"><span>未確認</span></label>
+     <label><input type="radio" name="tia" value="n" autocomplete="off"><span>なし</span></label>
+     <label><input type="radio" name="tia" value="y" autocomplete="off"><span>あり</span></label></div></fieldset><fieldset class="history-field"><legend>脳出血の既往<small>HAS-BLEDのS・Bに反映</small></legend><div class="seg tri">
+     <label><input type="radio" name="hemorrhagic" value="u" checked autocomplete="off"><span>未確認</span></label>
+     <label><input type="radio" name="hemorrhagic" value="n" autocomplete="off"><span>なし</span></label>
+     <label><input type="radio" name="hemorrhagic" value="y" autocomplete="off"><span>あり</span></label></div></fieldset><fieldset class="history-field"><legend>全身性塞栓症の既往</legend><div class="seg tri">
+     <label><input type="radio" name="embolism" value="u" checked autocomplete="off"><span>未確認</span></label>
+     <label><input type="radio" name="embolism" value="n" autocomplete="off"><span>なし</span></label>
+     <label><input type="radio" name="embolism" value="y" autocomplete="off"><span>あり</span></label></div></fieldset><fieldset class="history-field"><legend>血管疾患の既往<small>心筋梗塞・PAD・大動脈プラーク</small></legend><div class="seg tri">
+     <label><input type="radio" name="vascular" value="u" checked autocomplete="off"><span>未確認</span></label>
+     <label><input type="radio" name="vascular" value="n" autocomplete="off"><span>なし</span></label>
+     <label><input type="radio" name="vascular" value="y" autocomplete="off"><span>あり</span></label></div></fieldset><fieldset class="history-field"><legend>心房細動の既往<small>発作性・持続性・永続性を含む</small></legend><div class="seg tri">
+     <label><input type="radio" name="af" value="u" checked autocomplete="off"><span>未確認</span></label>
+     <label><input type="radio" name="af" value="n" autocomplete="off"><span>なし</span></label>
+     <label><input type="radio" name="af" value="y" autocomplete="off"><span>あり</span></label></div></fieldset><fieldset class="history-field"><legend>COPD</legend><div class="seg tri">
+     <label><input type="radio" name="copd" value="u" checked autocomplete="off"><span>未確認</span></label>
+     <label><input type="radio" name="copd" value="n" autocomplete="off"><span>なし</span></label>
+     <label><input type="radio" name="copd" value="y" autocomplete="off"><span>あり</span></label></div></fieldset><fieldset class="history-field"><legend>現在の喫煙<small>過去喫煙のみはなし</small></legend><div class="seg tri">
+     <label><input type="radio" name="smoker" value="u" checked autocomplete="off"><span>未確認</span></label>
+     <label><input type="radio" name="smoker" value="n" autocomplete="off"><span>なし</span></label>
+     <label><input type="radio" name="smoker" value="y" autocomplete="off"><span>あり</span></label></div></fieldset>
       </div>
     </section>
+    <details class="section input-section" id="echo-input">
+      <summary>心エコー・心電図 <span>H₂FPEF / HFA-PEFF / MAGGIC</span></summary>
+      <p class="section-note">安静時の計測値。使用する項目だけを入力してください。</p>
+      <fieldset class="rhythm-field"><legend>検査時の心調律（HFA-PEFF）</legend><div class="seg tri">
+       <label><input type="radio" name="rhythm" value="u" checked autocomplete="off"><span>未確認</span></label>
+       <label><input type="radio" name="rhythm" value="sr" autocomplete="off"><span>洞調律</span></label>
+       <label><input type="radio" name="rhythm" value="af" autocomplete="off"><span>AF</span></label>
+      </div></fieldset>
+      <h3 class="input-subtitle">基本・機能指標</h3><div class="field-grid"><div class="field"><label for="ef">LVEF</label><div class="input-wrap"><input id="ef" type="text" inputmode="decimal" autocomplete="off" placeholder="例 60" maxlength="12" aria-describedby="ef-error"><span>%</span></div><small class="field-error" id="ef-error"></small></div><div class="field"><label for="ee">平均 E/e′</label><div class="input-wrap"><input id="ee" type="text" inputmode="decimal" autocomplete="off" placeholder="例 12" maxlength="12" aria-describedby="ee-error"><span></span></div><small class="field-error" id="ee-error"></small></div><div class="field"><label for="pasp">推定PASP</label><div class="input-wrap"><input id="pasp" type="text" inputmode="decimal" autocomplete="off" placeholder="例 40" maxlength="12" aria-describedby="pasp-error"><span>mmHg</span></div><small class="field-error" id="pasp-error"></small></div><div class="field"><label for="trv">TR Vmax</label><div class="input-wrap"><input id="trv" type="text" inputmode="decimal" autocomplete="off" placeholder="例 2.9" maxlength="12" aria-describedby="trv-error"><span>m/s</span></div><small class="field-error" id="trv-error"></small></div><div class="field"><label for="es">中隔側 e′</label><div class="input-wrap"><input id="es" type="text" inputmode="decimal" autocomplete="off" placeholder="例 6" maxlength="12" aria-describedby="es-error"><span>cm/s</span></div><small class="field-error" id="es-error"></small></div><div class="field"><label for="el">側壁側 e′</label><div class="input-wrap"><input id="el" type="text" inputmode="decimal" autocomplete="off" placeholder="例 8" maxlength="12" aria-describedby="el-error"><span>cm/s</span></div><small class="field-error" id="el-error"></small></div><div class="field"><label for="gls">GLS（絶対値でも可）</label><div class="input-wrap"><input id="gls" type="text" inputmode="decimal" autocomplete="off" placeholder="例 16" maxlength="12" aria-describedby="gls-error"><span>%</span></div><small class="field-error" id="gls-error"></small></div></div>
+      <h3 class="input-subtitle">形態指標</h3><div class="field-grid"><div class="field"><label for="lavi">LAVI</label><div class="input-wrap"><input id="lavi" type="text" inputmode="decimal" autocomplete="off" placeholder="例 35" maxlength="12" aria-describedby="lavi-error"><span>mL/m²</span></div><small class="field-error" id="lavi-error"></small></div><div class="field"><label for="lvmi">LVMI</label><div class="input-wrap"><input id="lvmi" type="text" inputmode="decimal" autocomplete="off" placeholder="例 115" maxlength="12" aria-describedby="lvmi-error"><span>g/m²</span></div><small class="field-error" id="lvmi-error"></small></div><div class="field"><label for="rwt">RWT</label><div class="input-wrap"><input id="rwt" type="text" inputmode="decimal" autocomplete="off" placeholder="例 0.42" maxlength="12" aria-describedby="rwt-error"><span></span></div><small class="field-error" id="rwt-error"></small></div><div class="field"><label for="lvwt">左室拡張末期壁厚</label><div class="input-wrap"><input id="lvwt" type="text" inputmode="decimal" autocomplete="off" placeholder="例 10" maxlength="12" aria-describedby="lvwt-error"><span>mm</span></div><small class="field-error" id="lvwt-error"></small></div></div>
+      <p class="section-note section-bottom-note">HFA-PEFFでは各領域が最大2点。未測定で点数が確定しない場合は参考範囲を表示します。</p>
+    </details>
+    <details class="section input-section" id="hf-input">
+      <summary>心不全・治療情報 <span>H₂FPEF / MAGGIC</span></summary>
+      <p class="section-note">MAGGICは安定した心不全患者の長期予後指標です。</p>
+      <div class="field-grid"><div class="field"><label for="antiht">降圧薬剤数</label><div class="input-wrap"><input id="antiht" type="text" inputmode="numeric" autocomplete="off" placeholder="例 2" maxlength="12" aria-describedby="antiht-error"><span>剤</span></div><small class="field-error" id="antiht-error"></small></div>
+       <fieldset class="field nyha-field"><legend>NYHA分類</legend><select id="nyha" autocomplete="off"><option value="">未確認</option><option value="1">I</option><option value="2">II</option><option value="3">III</option><option value="4">IV</option></select></fieldset>
+      </div>
+      <div class="history"><fieldset class="history-field"><legend>心不全診断から18か月超<small>MAGGIC：診断時からの期間</small></legend><div class="seg tri">
+     <label><input type="radio" name="hfLong" value="u" checked autocomplete="off"><span>未確認</span></label>
+     <label><input type="radio" name="hfLong" value="n" autocomplete="off"><span>いいえ</span></label>
+     <label><input type="radio" name="hfLong" value="y" autocomplete="off"><span>はい</span></label></div></fieldset><fieldset class="history-field"><legend>β遮断薬<small>現在処方されているか</small></legend><div class="seg tri">
+     <label><input type="radio" name="beta" value="u" checked autocomplete="off"><span>未確認</span></label>
+     <label><input type="radio" name="beta" value="n" autocomplete="off"><span>内服なし</span></label>
+     <label><input type="radio" name="beta" value="y" autocomplete="off"><span>内服あり</span></label></div></fieldset><fieldset class="history-field"><legend>ACE阻害薬またはARB<small>原著の薬剤分類。ARNIは原著に含まれない</small></legend><div class="seg tri">
+     <label><input type="radio" name="ace" value="u" checked autocomplete="off"><span>未確認</span></label>
+     <label><input type="radio" name="ace" value="n" autocomplete="off"><span>内服なし</span></label>
+     <label><input type="radio" name="ace" value="y" autocomplete="off"><span>内服あり</span></label></div></fieldset></div>
+    </details>
+    <details class="section input-section" id="bleeding-input">
+      <summary>出血リスク情報 <span>HAS-BLED</span></summary>
+      <p class="section-note">年齢・血圧・Cr・脳卒中既往は共通入力を利用します。</p>
+      <div class="history"><fieldset class="history-field"><legend>維持透析・腎移植の既往<small>Cr ≥200 μmol/L（約2.26 mg/dL）も加点</small></legend><div class="seg tri">
+     <label><input type="radio" name="renalHistory" value="u" checked autocomplete="off"><span>未確認</span></label>
+     <label><input type="radio" name="renalHistory" value="n" autocomplete="off"><span>なし</span></label>
+     <label><input type="radio" name="renalHistory" value="y" autocomplete="off"><span>あり</span></label></div></fieldset><fieldset class="history-field"><legend>肝機能障害<small>慢性肝疾患（肝硬変等）、またはT-Bil >2×ULN かつ AST/ALT/ALP のいずれか >3×ULN</small></legend><div class="seg tri">
+     <label><input type="radio" name="liver" value="u" checked autocomplete="off"><span>未確認</span></label>
+     <label><input type="radio" name="liver" value="n" autocomplete="off"><span>なし</span></label>
+     <label><input type="radio" name="liver" value="y" autocomplete="off"><span>あり</span></label></div></fieldset><fieldset class="history-field"><legend>大出血歴・出血素因<small>貧血・重大な出血傾向など</small></legend><div class="seg tri">
+     <label><input type="radio" name="bleeding" value="u" checked autocomplete="off"><span>未確認</span></label>
+     <label><input type="radio" name="bleeding" value="n" autocomplete="off"><span>なし</span></label>
+     <label><input type="radio" name="bleeding" value="y" autocomplete="off"><span>あり</span></label></div></fieldset><fieldset class="history-field"><legend>Labile INR<small>VKAで不安定・高INRまたはTTR <60%。VKA非使用は「なし」</small></legend><div class="seg tri">
+     <label><input type="radio" name="labile" value="u" checked autocomplete="off"><span>未確認</span></label>
+     <label><input type="radio" name="labile" value="n" autocomplete="off"><span>なし</span></label>
+     <label><input type="radio" name="labile" value="y" autocomplete="off"><span>あり</span></label></div></fieldset><fieldset class="history-field"><legend>抗血小板薬・NSAIDs<small>いずれかの併用</small></legend><div class="seg tri">
+     <label><input type="radio" name="drugs" value="u" checked autocomplete="off"><span>未確認</span></label>
+     <label><input type="radio" name="drugs" value="n" autocomplete="off"><span>なし</span></label>
+     <label><input type="radio" name="drugs" value="y" autocomplete="off"><span>あり</span></label></div></fieldset><fieldset class="history-field"><legend>過量飲酒<small>従来式：週8 drinks以上を目安に判断</small></legend><div class="seg tri">
+     <label><input type="radio" name="alcohol" value="u" checked autocomplete="off"><span>未確認</span></label>
+     <label><input type="radio" name="alcohol" value="n" autocomplete="off"><span>なし</span></label>
+     <label><input type="radio" name="alcohol" value="y" autocomplete="off"><span>あり</span></label></div></fieldset></div>
+    </details>
   </form>
   <section id="results" class="section results-section" aria-labelledby="result-title" tabindex="-1">
-    <div class="section-header"><h2 id="result-title">計算結果</h2><span id="result-count" class="count">0 / 8 項目</span></div>
+    <div class="section-header"><h2 id="result-title">計算結果</h2><span id="result-count" class="count">0 / 11 項目</span></div>
     <p class="section-note">入力に応じて随時更新。単位・適用条件を確認してください。</p>
     <div class="result-group"><h3>身体計測</h3><div class="result-grid" id="body-results"></div></div>
     <div class="result-group"><h3>腎機能</h3><div class="result-grid" id="renal-results"></div></div>
-    <div class="result-group"><h3>肝機能</h3><div class="result-grid" id="liver-results"></div></div>
-    <div class="result-group"><h3>脳梗塞リスク（AF）</h3><div class="result-grid" id="af-results"></div></div>
+    <div class="result-group"><h3>肝機能・栄養</h3><div class="result-grid" id="liver-results"></div></div>
+    <div class="result-group"><h3>血栓塞栓・出血リスク（AF）</h3><div class="result-grid" id="af-results"></div></div>
+    <div class="result-group"><h3>心不全</h3><div class="result-grid" id="hf-results"></div></div>
     <div id="result-notices" class="result-notices"></div>
   </section>
   <section class="section chart-section">
@@ -143,10 +205,6 @@
       <p>BMI = 体重(kg) / [身長(m)]²</p>
       <p>BSA = √[身長(cm) × 体重(kg) / 3600]［m²］</p>
       <p>Mosteller RD. N Engl J Med. 1987;317:1098. doi:10.1056/NEJM198710223171717</p>
-      <h3>eGFR（日本腎臓学会式）</h3>
-      <p>194 × Cr(mg/dL)<sup>−1.094</sup> × 年齢<sup>−0.287</sup> × (女性 0.739)［mL/min/1.73m²］</p>
-      <p>個別化eGFR = eGFR × BSA / 1.73［mL/min］</p>
-      <p>日本腎臓学会 CKD診療ガイド2024、日本人成人の血清Crによる推算式。急性腎障害、透析中、筋肉量が非典型の場合などは正確な推算が困難。単回のeGFRでCKDとは診断しません。</p>
       <h3>Ccr（Cockcroft–Gault）</h3>
       <p>(140 − 年齢) × 実測体重(kg) / [72 × Cr(mg/dL)] × (女性 0.85)［mL/min］</p>
       <p>Cockcroft DW, Gault MH. Nephron. 1976;16:31–41. doi:10.1159/000180580</p>
@@ -156,11 +214,28 @@
       <p>Grade 1：≤ −2.60、Grade 2：−2.60より大きく−1.39以下、Grade 3：−1.39より大きい。丸め前の値で分類。</p>
       <p>Johnson PJ, et al. J Clin Oncol. 2015;33:550–558. doi:10.1200/JCO.2014.57.9151。原著は肝細胞癌患者を対象とする肝機能評価。心不全での解釈は別途検討が必要。</p>
       <h3>CHADS₂（0～6点）</h3>
-      <p>心不全、高血圧、75歳以上、糖尿病：各1点。脳梗塞・TIA既往：2点。</p>
+      <p>心不全、高血圧、75歳以上、糖尿病：各1点。脳梗塞・TIA既往：2点（脳出血のみは加点なし）。</p>
       <p>Gage BF, et al. JAMA. 2001;285:2864–2870. doi:10.1001/jama.285.22.2864</p>
       <h3>CHA₂DS₂-VASc（0～9点・従来式）</h3>
       <p>心不全、高血圧、糖尿病、血管疾患（心筋梗塞・PAD・大動脈プラーク）、65～74歳、女性：各1点。75歳以上、脳梗塞・TIA・全身性塞栓症既往：各2点（重複加算なし）。</p>
       <p>Lip GYH, et al. Chest. 2010;137:263–272. doi:10.1378/chest.09-1584。AFの血栓塞栓症リスク評価。抗凝固適応はスコアのみで決定しません。</p>
+      <h3>HAS-BLED（0〜9点・従来式）</h3>
+      <p>SBP &gt;160、維持透析・腎移植またはCr ≥200 μmol/L（約2.26 mg/dL）、慢性肝疾患またはT-Bil &gt;2×ULNかつAST/ALT/ALP &gt;3×ULN、脳梗塞・脳出血、出血歴/出血素因、Labile INR、年齢 &gt;65、抗血小板薬/NSAIDs、過量飲酒（週8 drinks以上を目安）：各1点。腎・肝、薬剤・飲酒は独立して加点。TIAのみはSに加点しない。脳出血はS・Bに加点。</p>
+      <p>Pisters R, et al. Chest. 2010;138:1093–1100. doi:10.1378/chest.10-0134。出血リスク評価であり、点数のみで抗凝固療法の開始・中止は決定しません。</p>
+      <h3>H₂FPEF（0〜9点）</h3>
+      <p>BMI &gt;30：2点。降圧薬2剤以上：1点。AF（既往を含む）：3点。推定PASP &gt;35 mmHg、年齢 &gt;60、平均E/e′ &gt;9：各1点。0〜1点：低確率、2〜5点：中間、6〜9点：高確率。原因不明の息切れとLVEF ≥50%の患者で評価。</p>
+      <p>Reddy YNV, et al. Circulation. 2018;138:861–870. doi:10.1161/CIRCULATIONAHA.118.034646</p>
+      <h3>HFA-PEFF（Step 2・0〜6点）</h3>
+      <p>機能・形態・バイオマーカーの各領域で大基準2点、小基準1点、最大2点。機能：年齢75歳未満で中隔e′ &lt;7または側壁e′ &lt;10 cm/s、75歳以上で中隔 &lt;5または側壁 &lt;7、平均E/e′ ≥15、TR Vmax &gt;2.8 m/sまたはPASP &gt;35のいずれかで大基準。平均E/e′ 9以上15未満または|GLS| &lt;16%は小基準。</p>
+      <p>形態：洞調律LAVI &gt;34（AF &gt;40）またはLVMI ≥149/122（男性/女性）かつRWT &gt;0.42で大基準。洞調律LAVI 29〜34（AF 34〜40）、LVMI ≥115/95、RWT &gt;0.42、左室壁厚 ≥12 mmのいずれかで小基準。</p>
+      <p>バイオマーカー：洞調律 BNP &gt;80 または NT-proBNP &gt;220で大基準、35〜80または125〜220で小基準。AFではそれぞれ &gt;240 / &gt;660および105〜240 / 375〜660 pg/mL。本文のAF基準を採用。BNPまたはNT-proBNPの一方で評価可能。点数が確定しない場合は不足項目を0点とせず、参考範囲のみ表示。</p>
+      <p>0〜1点：低確率、2〜4点：追加評価、5〜6点：HFpEFを支持。LVEF ≥50%かつStep 1の適用を確認し、弁膜症、虚血、心筋疾患等の鑑別も必要。Pieske B, et al. Eur Heart J. 2019;40:3297–3317. doi:10.1093/eurheartj/ehz641</p>
+      <h3>MAGGIC（0〜57点）</h3>
+      <p>年齢・LVEF・SBPの交互作用を含む原著図2の整数スコア。BMI、Cr（mg/dL×88.4）、NYHA、性別、喫煙、糖尿病、COPD、心不全罹病期間、β遮断薬、ACEi/ARBの全13項目。罹病期間は原著回帰モデルTable 2の「18か月超」に2点とする。BMI ≥30は0点。年齢区分55〜59歳を連続区間として扱う。死亡率はTable 4の整数スコア0〜50点に該当する値で、51点以上は外挿しない。</p>
+      <p>原著は安定時の心不全予後モデルで、急性期の短期死亡リスクや個人の確定予後ではない。ARNI・SGLT2阻害薬は原著変数にない。Pocock SJ, et al. Eur Heart J. 2013;34:1404–1413. doi:10.1093/eurheartj/ehs337</p>
+      <h3>GNRI（BMI22法）</h3>
+      <p>14.89×Alb(g/dL)＋41.7×min[実測体重/理想体重, 1]。理想体重＝22×身長(m)²。日本心不全学会の区分：&lt;82 高度、82以上92未満 中等度、92以上98未満 軽度、98以上 リスクなし。浮腫・体液貯留やAlbに影響する病態に留意。</p>
+      <p>Bouillanne O, et al. Am J Clin Nutr. 2005;82:777–783. doi:10.1093/ajcn/82.4.777。日本心不全学会 栄養評価・管理ステートメント（Circ J. 2020;84:1408–1444、Table III-5）。</p>
     </div>
   </details>
   <footer class="information">

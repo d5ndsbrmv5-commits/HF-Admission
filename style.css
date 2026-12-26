@@ -87,3 +87,21 @@ fieldset{min-width:0;border:0;padding:0;margin:0}
 .primary-button span{margin-left:8px}
 @media(min-width:580px){main{padding:0 24px}.top{padding-left:26px;padding-right:26px}h1{font-size:1.35rem}.section{padding:22px}.field-grid{gap:18px}.lab-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.history-field{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);align-items:center}.history-field legend{float:none;grid-column:1;margin-bottom:0;align-self:center}.history-field .seg{grid-column:2;clear:none}.result-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.result-card:only-child{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* v1.1: additional input sections and score detail */
+.input-section summary{display:flex;align-items:center;justify-content:space-between;gap:7px;cursor:pointer;font-size:1.05rem;font-weight:750;list-style:none}
+.input-section summary::-webkit-details-marker{display:none}
+.input-section summary::after{content:"+";font-size:1.3rem;line-height:1;color:#176e77;font-weight:600}
+.input-section[open] summary::after{content:"−"}
+.input-section summary span{font-size:.68rem;color:var(--muted);font-weight:500;text-align:right;margin-left:auto;line-height:1.4}
+.input-section[open] summary{border-bottom:1px solid var(--border);padding-bottom:11px;margin-bottom:12px}
+.input-subtitle{font-size:.82rem;color:#456674;margin:17px 0 0;font-weight:700}
+.rhythm-field{margin:12px 0}
+.nyha-field select{width:100%;min-height:48px;border:1px solid #ccd9e2;background:#f8fafc;border-radius:10px;padding:8px;font-size:16px;color:var(--ink)}
+.section-bottom-note{margin:10px 0 0}
+.result-value.partial{font-size:1.12rem;color:#8c621e;letter-spacing:0}
+.result-points{font-size:.72rem;margin-top:5px;color:#526976}
+.result-points summary{font-size:.72rem;cursor:pointer;color:#256b72;font-weight:650}
+.result-points ul{list-style:none;padding:0;margin:4px 0 0}
+.result-points li{display:flex;justify-content:space-between;gap:4px;border-top:1px solid #dde7ec;padding:3px 0}
+.result-points li span:last-child{font-weight:700;white-space:nowrap}
